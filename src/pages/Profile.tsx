@@ -21,6 +21,16 @@ const pick = (p: Profile): Draft => ({
   skills: p.skills, projects: p.projects ?? [], links: p.links ?? {},
 })
 
+// Cursando: deste ano até +6. Já concluiu: deste ano até 1990. Mantém um valor antigo já salvo.
+function yearOptions(status: Profile['study_status'], current: number | null) {
+  const now = new Date().getFullYear()
+  const list = status === 'egresso'
+    ? Array.from({ length: now - 1990 + 1 }, (_, i) => now - i)
+    : Array.from({ length: 7 }, (_, i) => now + i)
+  if (current && !list.includes(current)) list.unshift(current)
+  return list
+}
+
 function ProgressRing({ pct }: { pct: number }) {
   const r = 34, c = 2 * Math.PI * r
   return (
@@ -218,8 +228,11 @@ export default function ProfilePage() {
               </div>
               <div className="field">
                 <label htmlFor="pf-ano">{d.study_status === 'egresso' ? 'Ano de conclusão' : 'Previsão de conclusão'}</label>
-                <input id="pf-ano" type="number" inputMode="numeric" min={1990} max={2100} value={d.graduation_year ?? ''}
-                  onChange={(e) => set('graduation_year', e.target.value ? Math.max(1990, Math.min(2100, Number(e.target.value))) : null)} />
+                <select id="pf-ano" value={d.graduation_year ?? ''}
+                  onChange={(e) => set('graduation_year', e.target.value ? Number(e.target.value) : null)}>
+                  <option value="">Selecione o ano</option>
+                  {yearOptions(d.study_status, d.graduation_year).map((y) => <option key={y} value={y}>{y}</option>)}
+                </select>
               </div>
             </div>
           </section>
