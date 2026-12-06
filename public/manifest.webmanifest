@@ -1,0 +1,20 @@
+{
+  "name": "AvançaTEC — Estágio e primeiro emprego",
+  "short_name": "AvançaTEC",
+  "description": "Vagas de estágio, jovem aprendiz e primeiro emprego para estudantes e egressos do ensino técnico.",
+  "lang": "pt-BR",
+  "start_url": "/vagas?origem=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0F0C",
+  "theme_color": "#0A0F0C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Vagas", "url": "/vagas", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Minhas candidaturas", "url": "/candidaturas", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
